@@ -4,6 +4,7 @@ import pandas as pd
 
 from src.config import StorageConfig
 
+
 class ObjectStorageClient:
     def __init__(self, config: StorageConfig) -> None:
         self.config = config
@@ -17,15 +18,15 @@ class ObjectStorageClient:
 
     def list_new_csv_files(self) -> list[str]:
         response = self.client.list_objects_v2(
-            Bucket=self.config.buckent_name,
-            Prefix=self.config.incoming_prefix
+            Bucket=self.config.bucket_name,
+            Prefix=self.config.incoming_prefix,
         )
         contents = response.get("Contents", [])
         csv_keys: list[str] = []
 
         for obj in contents:
             key = obj["Key"]
-            if key.endwith("/") or not key.lower().endwith(".csv"):
+            if key.endswith("/") or not key.lower().endswith(".csv"):
                 continue
             csv_keys.append(key)
 
@@ -46,7 +47,7 @@ class ObjectStorageClient:
             Bucket=self.config.bucket_name,
             Key=out_key,
             Body=buffer.getvalue().encode("utf-8"),
-            ContentType="text/csv"
+            ContentType="text/csv",
         )
 
         return out_key

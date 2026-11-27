@@ -1,8 +1,9 @@
 from datetime import datetime, timezone
 import pandas as pd
 
+
 def transform_csv_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    if df.empty():
+    if df.empty:
         return df.copy()
 
     cleaned = df.dropna(how="all").copy()
